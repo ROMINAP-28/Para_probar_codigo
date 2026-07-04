@@ -14,15 +14,15 @@
    - [DIP (Dependency Inversion)](#dip)
 
 3. [Tabla de Evidencias Patrones GoF](#3-tabla-de-evidencias-patrones-gof)
-   - [Patrones Creacionales](#31-patrones-creacionales-≥2-requeridos)
+   - [Patrones Creacionales](#3.1-patrones-creacionales-≥2-requeridos)
      - [Abstract Factory](#abstract-factory)
      - [Builder](#builder)
      - [Singleton](#singleton)
-   - [Patrones Estructurales](#32-patrones-estructurales-≥2-requeridos)
+   - [Patrones Estructurales](#3.2-patrones-estructurales-≥2-requeridos)
      - [Adapter](#adapter)
      - [Decorator](#decorator)
      - [Facade](#facade)
-   - [Patrones de Comportamiento](#33-patrones-de-comportamiento-≥2-requeridos)
+   - [Patrones de Comportamiento](#3.3-patrones-de-comportamiento-≥2-requeridos)
      - [Strategy](#strategy)
      - [Observer](#observer)
      - [Command](#command)
@@ -42,7 +42,7 @@
 ## 1. Arquitectura del Sistema
 
 ### 1.1 Arquitectura Hexagonal (Clean Architecture)
-
+\
 ┌─────────────────────────────────────────────────────────────┐
 │                    PRESENTATION LAYER                       │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐      │
@@ -74,7 +74,7 @@
 │  │(Persistence) │  │  (Network)   │  │  Container   │      │
 │  └──────────────┘  └──────────────┘  └──────────────┘      │
 └─────────────────────────────────────────────────────────────┘
-
+\
 ### 1.2 Justificación Arquitectónica
 - **Aislamiento del dominio:** Las reglas de negocio no dependen de frameworks externos  
 - **Testabilidad:** Cada capa puede ser testeada independientemente  
