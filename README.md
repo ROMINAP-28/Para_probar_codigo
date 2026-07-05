@@ -42,39 +42,37 @@
 ## 1. Arquitectura del Sistema
 
 ### 1.1 Arquitectura Hexagonal (Clean Architecture)
-\
-┌─────────────────────────────────────────────────────────────┐
-│                    PRESENTATION LAYER                       │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐      │
-│  │  Activities  │  │  Fragments   │  │  ViewModels  │      │
-│  └──────────────┘  └──────────────┘  └──────────────┘      │
-└─────────────────────────────────────────────────────────────┘
-                              ↓
-┌─────────────────────────────────────────────────────────────┐
-│                   APPLICATION LAYER                         │
-│  ┌──────────────────┐  ┌──────────┐  ┌──────────────┐      │
-│  │    UseCases      │  │   DTOs   │  │   Mappers    │      │
-│  └──────────────────┘  └──────────┘  └──────────────┘      │
-└─────────────────────────────────────────────────────────────┘
-                              ↓
-┌─────────────────────────────────────────────────────────────┐
-│                     DOMAIN LAYER                            │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐      │
-│  │   Entities   │  │  Interfaces  │  │    Events    │      │
-│  │  (Product,   │  │(Repositories)│  │(DomainEvent) │      │
-│  │   Cart,      │  │              │  │              │      │
-│  │   Order)     │  │              │  │              │      │
-│  └──────────────┘  └──────────────┘  └──────────────┘      │
-└─────────────────────────────────────────────────────────────┘
-                              ↓
-┌─────────────────────────────────────────────────────────────┐
-│                 INFRASTRUCTURE LAYER                        │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐      │
-│  │   Room DB    │  │  API Client  │  │    DI        │      │
-│  │(Persistence) │  │  (Network)   │  │  Container   │      │
-│  └──────────────┘  └──────────────┘  └──────────────┘      │
-└─────────────────────────────────────────────────────────────┘
-\
+
+La arquitectura se organiza en cuatro capas principales:
+
+- **Presentation Layer (Capa de Presentación)**  
+  Contiene:
+  - Activities  
+  - Fragments  
+  - ViewModels  
+
+- **Application Layer (Capa de Aplicación)**  
+  Contiene:
+  - UseCases  
+  - DTOs  
+  - Mappers  
+
+- **Domain Layer (Capa de Dominio)**  
+  Contiene:
+  - Entities (Product, Cart, Order)  
+  - Interfaces (Repositories)  
+  - Events (DomainEvent)  
+
+- **Infrastructure Layer (Capa de Infraestructura)**  
+  Contiene:
+  - Room DB (Persistencia)  
+  - API Client (Network)  
+  - DI Container (Inyección de dependencias)  
+
+### Flujo de Dependencias
+Presentation → Application → Domain → Infrastructure
+
+
 ### 1.2 Justificación Arquitectónica
 - **Aislamiento del dominio:** Las reglas de negocio no dependen de frameworks externos  
 - **Testabilidad:** Cada capa puede ser testeada independientemente  
@@ -130,7 +128,7 @@
 
 ## 3. Tabla de Evidencias Patrones GoF
 
-### 3.1 Patrones Creacionales (≥2 requeridos)
+### 3.1 Patrones Creacionales 
 
 #### Abstract Factory
 
@@ -153,7 +151,7 @@
 |----------------|-----------|-----------|--------------|
 | ServiceContainer | infrastructure/di/ServiceContainer.java | Punto único de acceso para el contenedor de inyección de dependencias | `public static synchronized ServiceContainer getInstance() { if (instance == null) instance = new ServiceContainer(); return instance; }` |
 
-### 3.2 Patrones Estructurales (≥2 requeridos)
+### 3.2 Patrones Estructurales
 
 #### Adapter
 
@@ -174,7 +172,7 @@
 |----------------|-----------|-----------|--------------|
 | ShopFacade | patterns/structural/ShopFacade.java | Simplificar la interfaz para operaciones complejas de la tienda | `public void quickCheckout(User user, List<Product> products) { Cart cart = cartService.createCart(user); ... }` |
 
-### 3.3 Patrones de Comportamiento (≥2 requeridos)
+### 3.3 Patrones de Comportamiento 
 
 #### Strategy
 
