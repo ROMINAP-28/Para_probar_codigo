@@ -1,4 +1,4 @@
-package com.example.applicationtienda.ui.theme;
+package com.example.applicationtienda.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -11,8 +11,6 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.applicationtienda.R;
-import com.example.applicationtienda.ui.CarritoActivity;
-import com.example.applicationtienda.ui.ProductosActivity;
 
 public class CuentaActivity extends AppCompatActivity {
 

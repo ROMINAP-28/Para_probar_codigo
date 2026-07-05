@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ApplicationTienda">
         <activity
-            android:name=".ui.theme.CuentaActivity"
+            android:name=".ui.CuentaActivity"
             android:exported="false" />
         <activity
             android:name=".ui.CarritoActivity"
