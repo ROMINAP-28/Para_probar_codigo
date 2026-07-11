@@ -38,7 +38,7 @@ androidx-activity-ktx = { group = "androidx.activity", name = "activity-ktx", ve
 androidx-recyclerview = { group = "androidx.recyclerview", name = "recyclerview", version.ref = "recyclerview" }
 androidx-monitor = { group = "androidx.test", name = "monitor", version.ref = "monitor" }
 ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidxJunit" }
-
+recyclerview = { module = "androidx.recyclerview:recyclerview", version = "1.3.2" }
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

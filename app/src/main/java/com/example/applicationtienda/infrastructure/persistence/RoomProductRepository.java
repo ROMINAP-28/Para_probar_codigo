@@ -89,8 +89,8 @@ public class RoomProductRepository implements ProductRepository {
 
         sampleProducts.add(new ProductEntity(
                 UUID.randomUUID().toString(),
-                "Camisa Polo Premium",
-                "Camisa de algodón de alta calidad",
+                "Parlante",
+                "Parlante de la marca Sony para reventar ventanas",
                 45.00,
                 50,
                 "Ropa"
@@ -98,8 +98,8 @@ public class RoomProductRepository implements ProductRepository {
 
         sampleProducts.add(new ProductEntity(
                 UUID.randomUUID().toString(),
-                "Zapatillas Running",
-                "Zapatillas deportivas para correr",
+                "MousePad",
+                "Es de la marca logited",
                 120.00,
                 30,
                 "Ropa"
@@ -107,6 +107,10 @@ public class RoomProductRepository implements ProductRepository {
 
         productDao.insertAllProducts(sampleProducts);
         Log.d(TAG, "Agregados " + sampleProducts.size() + " productos de prueba");
+    }
+
+    public boolean isEmpty() {
+        return productDao.getAllProducts().isEmpty();
     }
 
     // Mapeo de Entity a Domain

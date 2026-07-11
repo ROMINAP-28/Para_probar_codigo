@@ -5,9 +5,7 @@ plugins {
 
 android {
     namespace = "com.example.applicationtienda"
-    compileSdk {
-        version = release(36)
-    }
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.example.applicationtienda"
@@ -38,18 +36,19 @@ android {
 }
 
 dependencies {
-    implementation(libs.androidx.monitor)
-    implementation(libs.ext.junit)
-    // Dependencias para pruebas unitarias (JUnit)
-    testImplementation("junit:junit:4.13.2")
-    // Dependencias básicas de Android
+
     implementation("androidx.core:core-ktx:1.12.0")
     implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("com.google.android.material:material:1.11.0")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
 
-    // Room Database para Java (annotationProcessor)
+    implementation("androidx.recyclerview:recyclerview:1.3.2")
+    implementation("androidx.cardview:cardview:1.0.0")
+
     implementation("androidx.room:room-runtime:2.6.1")
+    implementation(libs.androidx.activity.ktx)
     annotationProcessor("androidx.room:room-compiler:2.6.1")
+
+    testImplementation("junit:junit:4.13.2")
 }
 
